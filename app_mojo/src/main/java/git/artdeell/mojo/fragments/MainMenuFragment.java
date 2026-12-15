@@ -11,6 +11,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -76,9 +77,15 @@ public class MainMenuFragment extends Fragment {
         ListView mVersionListView = view.findViewById(R.id.version_scroll_list);
         if (mVersionListView != null && mVersionSpinner != null) {
             List<String> items = new ArrayList<>();
+            if (mVersionSpinner instanceof TextView) {
+                CharSequence spinnerText = ((TextView) mVersionSpinner).getText();
+                if (spinnerText != null && spinnerText.length() > 0) {
+                    items.add(spinnerText.toString());
+                }
+            }
             Instance selected = Instances.loadSelectedInstance();
-            if (selected != null && selected.getName() != null) {
-                items.add(selected.getName());
+            if (items.isEmpty() && selected != null) {
+                items.add(selected.toString());
             }
 
             ArrayAdapter<String> listAdapter = new ArrayAdapter<>(
