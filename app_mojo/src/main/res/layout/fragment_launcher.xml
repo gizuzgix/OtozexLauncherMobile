@@ -38,12 +38,12 @@
 				style="@style/LauncherMenuButton.Universal"
 				android:layout_width="0dp"
 				android:layout_marginStart="@dimen/_8sdp"
-				android:layout_marginEnd="@dimen/_8sdp"
+				android:layout_marginEnd="@dimen/_16sdp"
 				android:drawableStart="@drawable/ic_social_media"
 				android:text="@string/mcl_button_social_media"
 				app:layout_constraintTop_toTopOf="parent"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintEnd_toStartOf="@id/version_square_box" />
+				app:layout_constraintStart_toEndOf="@id/version_square_box"
+				app:layout_constraintEnd_toEndOf="parent" />
 
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/custom_control_button"
@@ -51,12 +51,12 @@
 				android:layout_width="0dp"
 				android:layout_marginTop="@dimen/_4sdp"
 				android:layout_marginStart="@dimen/_20sdp"
-				android:layout_marginEnd="@dimen/_4sdp"
+				android:layout_marginEnd="@dimen/_16sdp"
 				android:drawableStart="@drawable/ic_px_gamepad"
 				android:text="@string/mcl_option_customcontrol"
 				app:layout_constraintTop_toBottomOf="@id/social_media_button"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintEnd_toStartOf="@id/version_square_box" />
+				app:layout_constraintStart_toEndOf="@id/version_square_box"
+				app:layout_constraintEnd_toEndOf="parent" />
 
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/install_jar_button"
@@ -64,12 +64,12 @@
 				android:layout_width="0dp"
 				android:layout_marginTop="@dimen/_4sdp"
 				android:layout_marginStart="@dimen/_10sdp"
-				android:layout_marginEnd="@dimen/_8sdp"
+				android:layout_marginEnd="@dimen/_16sdp"
 				android:drawableStart="@drawable/ic_px_java_run"
 				android:text="@string/main_install_jar_file"
 				app:layout_constraintTop_toBottomOf="@id/custom_control_button"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintEnd_toStartOf="@id/version_square_box" />
+				app:layout_constraintStart_toEndOf="@id/version_square_box"
+				app:layout_constraintEnd_toEndOf="parent" />
 
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/share_logs_button"
@@ -77,12 +77,12 @@
 				android:layout_width="0dp"
 				android:layout_marginTop="@dimen/_4sdp"
 				android:layout_marginStart="@dimen/_22sdp"
-				android:layout_marginEnd="@dimen/_2sdp"
+				android:layout_marginEnd="@dimen/_16sdp"
 				android:drawableStart="@drawable/ic_px_sharelog"
 				android:text="@string/main_share_logs"
 				app:layout_constraintTop_toBottomOf="@id/install_jar_button"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintEnd_toStartOf="@id/version_square_box" />
+				app:layout_constraintStart_toEndOf="@id/version_square_box"
+				app:layout_constraintEnd_toEndOf="parent" />
 
 			<com.kdt.mcgui.LauncherMenuButton
 				android:id="@+id/open_files_button"
@@ -90,23 +90,23 @@
 				android:layout_width="0dp"
 				android:layout_marginTop="@dimen/_4sdp"
 				android:layout_marginStart="@dimen/_6sdp"
-				android:layout_marginEnd="@dimen/_10sdp"
+				android:layout_marginEnd="@dimen/_16sdp"
 				android:drawableStart="@drawable/ic_px_folder"
 				android:text="@string/mcl_button_open_directory"
 				app:layout_constraintTop_toBottomOf="@id/share_logs_button"
-				app:layout_constraintStart_toStartOf="parent"
-				app:layout_constraintEnd_toStartOf="@id/version_square_box" />
+				app:layout_constraintStart_toEndOf="@id/version_square_box"
+				app:layout_constraintEnd_toEndOf="parent" />
 
 			<androidx.constraintlayout.widget.ConstraintLayout
 				android:id="@+id/version_square_box"
 				android:layout_width="@dimen/_175sdp"
 				android:layout_height="@dimen/_145sdp"
 				android:layout_marginTop="@dimen/_8sdp"
-				android:layout_marginEnd="@dimen/_16sdp"
+				android:layout_marginStart="@dimen/_16sdp"
 				android:background="#AA141414"
 				android:padding="@dimen/_6sdp"
 				app:layout_constraintTop_toTopOf="parent"
-				app:layout_constraintEnd_toEndOf="parent">
+				app:layout_constraintStart_toStartOf="parent">
 
 				<ImageButton
 					android:id="@+id/edit_profile_button"
