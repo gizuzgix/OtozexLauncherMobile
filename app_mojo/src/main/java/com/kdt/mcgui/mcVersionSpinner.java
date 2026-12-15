@@ -115,7 +115,7 @@ public class mcVersionSpinner extends ExtendedTextView {
     }
 
     /** Fill the list inside the version square with instances; tap = select */
-    private void bindInlineList(ListView list) {
+    public void bindInlineList(ListView list) {
         list.setAdapter(mInstanceOnlyAdapter);
         list.setOnItemClickListener((parent, view, position, id) ->
                 setProfileSelection(mInstanceOnlyAdapter.realIndex(position)));
