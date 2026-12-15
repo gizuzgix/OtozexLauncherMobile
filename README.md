@@ -28,7 +28,7 @@
 
 ## 📸 Скріншоти
 ![Головний екран](docs/screenshotes/main.png)
-
+*Головний екран*
 ## 📥 Встановлення
 
 1. Відкрий вкладку [**Actions**](https://github.com/gizuzgix/OtozexLauncherMobile/actions) і вибери останню зелену збірку.
