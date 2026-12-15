@@ -7,8 +7,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageButton;
+import android.widget.ListView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -68,6 +70,28 @@ public class MainMenuFragment extends Fragment {
         mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
         mShareLogsButton.setOnClickListener(v -> shareLog(requireContext()));
         mOpenDirectoryButton.setOnClickListener(v -> openGameDirectory(v.getContext()));
+
+        ListView mVersionListView = view.findViewById(R.id.version_scroll_list);
+        if (mVersionListView != null && mVersionSpinner != null && mVersionSpinner.getAdapter() != null) {
+            int count = mVersionSpinner.getAdapter().getCount();
+            String[] items = new String[count];
+            for (int i = 0; i < count; i++) {
+                Object item = mVersionSpinner.getAdapter().getItem(i);
+                items[i] = item != null ? item.toString() : "";
+            }
+
+            ArrayAdapter<String> listAdapter = new ArrayAdapter<>(
+                    requireContext(),
+                    android.R.layout.simple_list_item_1,
+                    items
+            );
+            mVersionListView.setAdapter(listAdapter);
+
+            mVersionListView.setOnItemClickListener((parent, itemView, position, id) -> {
+                mVersionSpinner.setSelection(position);
+                Toast.makeText(requireContext(), items[position], Toast.LENGTH_SHORT).show();
+            });
+        }
     }
 
     private void openGameDirectory(Context context) {
