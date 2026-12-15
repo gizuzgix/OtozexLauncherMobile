@@ -195,9 +195,14 @@ public class mcVersionSpinner extends ExtendedTextView {
     private void performExtraAction(InstanceAdapterExtra extra) {
         //Replace with switch-case if you want to add more extra actions
         if (extra.id == VERSION_SPINNER_PROFILE_CREATE) {
-            Tools.swapFragment((FragmentActivity) getContext(), ProfileTypeSelectFragment.class,
-                    ProfileTypeSelectFragment.TAG, null);
+            createInstance();
         }
+    }
+
+    /** Opens the "new instance" screen (used by the + button and the popup's extra row) */
+    private void createInstance() {
+        Tools.swapFragment((FragmentActivity) getContext(), ProfileTypeSelectFragment.class,
+                ProfileTypeSelectFragment.TAG, null);
     }
 
 
@@ -260,6 +265,10 @@ public class mcVersionSpinner extends ExtendedTextView {
             // If the layout has the version square list, fill it with instances
             ListView inlineList = view.getRootView().findViewById(R.id.version_scroll_list);
             if (inlineList != null) bindInlineList(inlineList);
+
+            // "+" button next to the edit (pencil) button
+            View addButton = view.getRootView().findViewById(R.id.add_profile_button);
+            if (addButton != null) addButton.setOnClickListener(v -> createInstance());
 
             reloadProfiles();
             ExtraCore.addExtraListener(ExtraConstants.REFRESH_VERSION_SPINNER, this);
