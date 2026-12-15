@@ -7,24 +7,26 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ListView;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.kdt.mcgui.ProgressLayout;
 import com.kdt.mcgui.mcVersionSpinner;
 
 import git.artdeell.mojo.CustomControlsActivity;
+import git.artdeell.mojo.MojoApplication;
 import git.artdeell.mojo.R;
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.authenticator.accounts.Account;
+import git.artdeell.mojo.authenticator.accounts.Accounts;
 import git.artdeell.mojo.contracts.OpenDocumentWithExtension;
 import git.artdeell.mojo.extra.ExtraConstants;
 import git.artdeell.mojo.extra.ExtraCore;
@@ -33,6 +35,7 @@ import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.utils.FileUtils;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -70,34 +73,57 @@ public class MainMenuFragment extends Fragment {
                 startActivity(new Intent(requireContext(), CustomControlsActivity.class)));
         mInstallJarButton.setOnClickListener(v -> runInstallerWithConfirmation());
         mEditProfileButton.setOnClickListener(v -> mVersionSpinner.openProfileEditor(requireActivity()));
-        mPlayButton.setOnClickListener(v -> ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true));
+        mPlayButton.setOnClickListener(v -> onPlayClicked());
         mShareLogsButton.setOnClickListener(v -> shareLog(requireContext()));
         mOpenDirectoryButton.setOnClickListener(v -> openGameDirectory(v.getContext()));
 
+        // The builds list inside the square: filled by the spinner (instances only, tap = select)
         ListView mVersionListView = view.findViewById(R.id.version_scroll_list);
         if (mVersionListView != null && mVersionSpinner != null) {
-            List<String> items = new ArrayList<>();
-            if (mVersionSpinner instanceof TextView) {
-                CharSequence spinnerText = ((TextView) mVersionSpinner).getText();
-                if (spinnerText != null && spinnerText.length() > 0) {
-                    items.add(spinnerText.toString());
-                }
-            }
-            Instance selected = Instances.loadSelectedInstance();
-            if (items.isEmpty() && selected != null) {
-                items.add(selected.toString());
-            }
-
-            ArrayAdapter<String> listAdapter = new ArrayAdapter<>(
-                    requireContext(),
-                    android.R.layout.simple_list_item_1,
-                    items
-            );
-            mVersionListView.setAdapter(listAdapter);
-
-            mVersionListView.setOnItemClickListener((parent, itemView, position, id) ->
-                    mVersionSpinner.performClick());
+            mVersionSpinner.bindInlineList(mVersionListView);
         }
+    }
+
+    /** Ask which account to use right before launching the game */
+    private void onPlayClicked() {
+        MojoApplication.sExecutorService.execute(() -> {
+            try {
+                final Accounts accounts = Accounts.load();
+                Tools.runOnUiThread(() -> showAccountPicker(accounts));
+            } catch (IOException e) {
+                Tools.runOnUiThread(this::launchGame);
+            }
+        });
+    }
+
+    private void showAccountPicker(Accounts accounts) {
+        if (!isAdded()) return;
+
+        final List<Account> list = new ArrayList<>(accounts.accounts);
+        // With 0 or 1 account there is nothing to choose from
+        if (list.size() <= 1) {
+            launchGame();
+            return;
+        }
+
+        String[] names = new String[list.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = list.get(i).username;
+        }
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Оберіть акаунт")
+                .setItems(names, (dialog, which) -> {
+                    Accounts.setCurrent(list.get(which));
+                    ExtraCore.setValue(ExtraConstants.REFRESH_ACCOUNT_SPINNER, true);
+                    launchGame();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private void launchGame() {
+        ExtraCore.setValue(ExtraConstants.LAUNCH_GAME, true);
     }
 
     private void openGameDirectory(Context context) {
