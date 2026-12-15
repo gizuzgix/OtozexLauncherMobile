@@ -97,7 +97,6 @@
 				app:layout_constraintStart_toStartOf="parent"
 				app:layout_constraintEnd_toStartOf="@id/version_square_box" />
 
-			<!-- Квадратик зі списком версій/збірок з прокруткою -->
 			<androidx.constraintlayout.widget.ConstraintLayout
 				android:id="@+id/version_square_box"
 				android:layout_width="@dimen/_175sdp"
