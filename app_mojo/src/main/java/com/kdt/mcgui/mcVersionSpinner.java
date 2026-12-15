@@ -209,3 +209,72 @@ public class mcVersionSpinner extends ExtendedTextView {
         mListView.setOnItemClickListener((parent, view, position, id) -> {
             Object item = mProfileAdapter.getItem(position);
             if(item instanceof DisplayInstance) {
+                hidePopup(true);
+                setProfileSelection(position);
+            }else if(item instanceof InstanceAdapterExtra) {
+                hidePopup(false);
+                performExtraAction((InstanceAdapterExtra) item);
+            }
+        });
+
+        mPopupWindow = new PopupWindow(mListView, MATCH_PARENT, getContext().getResources().getDimensionPixelOffset(R.dimen._184sdp));
+        mPopupWindow.setElevation(5);
+        mPopupWindow.setClippingEnabled(false);
+
+        // Block clicking outside of the popup window
+        mPopupWindow.setOutsideTouchable(true);
+        mPopupWindow.setFocusable(true);
+        mPopupWindow.setTouchInterceptor((v, event) -> {
+            if(event.getAction() == MotionEvent.ACTION_OUTSIDE){
+                mPopupWindow.dismiss();
+                return true;
+            }
+            return false;
+        });
+
+
+        // Custom animation, nice slide in
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+            mPopupAnimation = new Slide(Gravity.BOTTOM);
+            mPopupWindow.setEnterTransition((Transition) mPopupAnimation);
+            mPopupWindow.setExitTransition((Transition) mPopupAnimation);
+        }
+    }
+
+    private void hidePopup(boolean animate) {
+        if(mPopupWindow == null) return;
+        if(!animate && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            mPopupWindow.setEnterTransition(null);
+            mPopupWindow.setExitTransition(null);
+            mPopupWindow.dismiss();
+            mPopupWindow.setEnterTransition((Transition) mPopupAnimation);
+            mPopupWindow.setExitTransition((Transition) mPopupAnimation);
+        }else {
+            mPopupWindow.dismiss();
+        }
+    }
+
+    class ExtraAttachListener implements OnAttachStateChangeListener, ExtraListener<Void> {
+        @Override
+        public void onViewAttachedToWindow(@NonNull View view) {
+            // If the layout has the version square list, fill it with instances
+            ListView inlineList = view.getRootView().findViewById(R.id.version_scroll_list);
+            if (inlineList != null) bindInlineList(inlineList);
+
+            reloadProfiles();
+            ExtraCore.addExtraListener(ExtraConstants.REFRESH_VERSION_SPINNER, this);
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(@NonNull View view) {
+            ExtraCore.removeExtraListenerFromValue(ExtraConstants.REFRESH_VERSION_SPINNER, this);
+        }
+
+        @Override
+        public boolean onValueSet(String key, @NonNull Void value) {
+            post(mcVersionSpinner.this::reloadProfiles);
+            ExtraCore.consumeValue(key);
+            return false;
+        }
+    }
+}
