@@ -7,7 +7,7 @@
 
 [![Android CI](https://github.com/gizuzgix/OtozexLauncherMobile/actions/workflows/android.yml/badge.svg)](https://github.com/gizuzgix/OtozexLauncherMobile/actions)
 [![Telegram](https://img.shields.io/badge/Telegram-OtozexLauncher-2CA5E0?logo=telegram&logoColor=white)](https://t.me/OtozexLauncher)
-> #Лаунчер зараз лише в бета тестуванні тому можуть бути баги 
+> # Лаунчер зараз лише в бета тестуванні тому можуть бути баги 
 </div>
 
 ---
