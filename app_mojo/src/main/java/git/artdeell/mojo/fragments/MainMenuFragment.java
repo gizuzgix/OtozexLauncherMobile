@@ -32,6 +32,8 @@ import git.artdeell.mojo.instances.Instances;
 import git.artdeell.mojo.utils.FileUtils;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class MainMenuFragment extends Fragment {
     public static final String TAG = "MainMenuFragment";
@@ -72,12 +74,11 @@ public class MainMenuFragment extends Fragment {
         mOpenDirectoryButton.setOnClickListener(v -> openGameDirectory(v.getContext()));
 
         ListView mVersionListView = view.findViewById(R.id.version_scroll_list);
-        if (mVersionListView != null && mVersionSpinner != null && mVersionSpinner.getAdapter() != null) {
-            int count = mVersionSpinner.getAdapter().getCount();
-            String[] items = new String[count];
-            for (int i = 0; i < count; i++) {
-                Object item = mVersionSpinner.getAdapter().getItem(i);
-                items[i] = item != null ? item.toString() : "";
+        if (mVersionListView != null && mVersionSpinner != null) {
+            List<String> items = new ArrayList<>();
+            Instance selected = Instances.loadSelectedInstance();
+            if (selected != null && selected.getName() != null) {
+                items.add(selected.getName());
             }
 
             ArrayAdapter<String> listAdapter = new ArrayAdapter<>(
@@ -87,10 +88,8 @@ public class MainMenuFragment extends Fragment {
             );
             mVersionListView.setAdapter(listAdapter);
 
-            mVersionListView.setOnItemClickListener((parent, itemView, position, id) -> {
-                mVersionSpinner.setSelection(position);
-                Toast.makeText(requireContext(), items[position], Toast.LENGTH_SHORT).show();
-            });
+            mVersionListView.setOnItemClickListener((parent, itemView, position, id) ->
+                    mVersionSpinner.performClick());
         }
     }
 
