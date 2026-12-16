@@ -1,7 +1,7 @@
 <div align="center">
 
 # 🟦 OtozexLauncher 🟦
-![icon](app_mojo/src/main/res/drawable/ic_mojo_full)
+# ![icon](app_mojo/src/main/res/drawable/ic_mojo_full.png)
 **Мобільний лаунчер Minecraft: Java Edition для Android**
 з переробленим головним екраном, списком збірок і вибором акаунта перед запуском.
 
